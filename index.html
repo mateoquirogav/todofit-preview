@@ -135,27 +135,24 @@ nav a{opacity:.92;padding:6px 0;border-bottom:2px solid transparent;transition:b
 .rl a{width:230px;aspect-ratio:9/16;border-radius:6px;overflow:hidden;background:#222;flex:none}
 .rl video{width:100%;height:100%;object-fit:cover}
 
-/* perchero */
-.per{background:var(--b);padding:80px 0 90px;text-align:center}
-.per p.s{font-size:14px;color:#555;max-width:380px;margin:12px auto 0;line-height:1.5}
-.barra-p{height:10px;background:var(--n);border-radius:6px;margin:44px auto 0;max-width:920px;position:relative}
-.barra-p::before,.barra-p::after{content:"";position:absolute;top:-5px;width:20px;height:20px;border-radius:50%;background:var(--n)}
-.barra-p::before{left:-6px}.barra-p::after{right:-6px}
-.pg{display:grid;grid-template-columns:repeat(3,1fr);max-width:920px;margin:-8px auto 0;gap:24px;perspective:1100px}
-.prc{display:flex;flex-direction:column;align-items:center;-webkit-tap-highlight-color:transparent}
-.prc .gi{display:flex;flex-direction:column;align-items:center;width:100%;transform-origin:50% 0;transform:rotateY(64deg);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.prc:hover .gi,.prc:focus-visible .gi,.prc.on .gi{transform:rotateY(0)}
-.gancho{width:46%;max-width:150px}
-.gancho svg{width:100%;height:auto;display:block;stroke:#2A2A2A;fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
-.prc .im{display:flex;align-items:flex-start;justify-content:center;width:100%;height:clamp(200px,26vw,340px);margin-top:-6px}
-.prc .im img{max-width:80%;max-height:100%;width:auto;height:auto;border-radius:10px;border:3px solid var(--n);box-shadow:0 14px 22px rgba(0,0,0,.18)}
-.prc h4{font-size:13.5px;font-weight:600;margin:14px 0 6px}
-.prc .pp{background:var(--r);color:var(--b);border-radius:999px;padding:6px 14px;font-size:16px;font-weight:800}
-.prc .pp small{font-size:9px;letter-spacing:.06em;margin-left:6px;font-weight:600}
-.prc .ct{margin-top:6px}
-.prc .vc{margin-top:8px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;border-bottom:2px solid currentColor;padding-bottom:4px;opacity:0;transition:opacity .3s}
-.prc:hover .vc,.prc.on .vc{opacity:1}
-@media (prefers-reduced-motion:reduce){.prc .gi{transition:none}}
+/* descubrí (scroll de JCN) */
+.dsc{padding:24px 0 28px}
+.ct-tr{position:relative}
+.ct-pin{position:sticky;top:calc(var(--hh,98px) + 14px);height:calc(100vh - var(--hh,98px) - 42px);height:calc(100svh - var(--hh,98px) - 42px);overflow:hidden;border-radius:20px;background:var(--n)}
+.ct-pin:before{content:"";position:absolute;left:-180px;top:-180px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(227,18,11,.45),rgba(227,18,11,0) 65%);pointer-events:none}
+.ct-bg{position:absolute;top:0;right:0;bottom:0;height:100%;aspect-ratio:9/16;max-width:50%;opacity:0;transition:opacity .45s}.ct-bg.on{opacity:1}
+.ct-bg video{width:100%;height:100%;object-fit:cover;display:block}
+.ct-k{position:absolute;z-index:2;left:28px;top:30px;color:var(--r);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.ct-l{position:absolute;z-index:2;left:max(28px,calc(25% - 220px));top:50%;transform:translateY(-50%);width:min(460px,calc(50% - 120px));margin:0;padding:0;list-style:none}
+.ct-l li{border-top:1px solid rgba(255,255,255,.3)}.ct-l li:last-child{border-bottom:1px solid rgba(255,255,255,.3)}
+.ct-l a{display:block;padding:12px 0;font-family:Archivo,sans-serif;font-style:italic;font-weight:900;font-size:clamp(30px,3.4vw,46px);line-height:1.1;text-transform:uppercase;letter-spacing:-.02em;color:rgba(255,255,255,.38);transition:color .4s}
+.ct-l li.on a{color:#fff}.ct-l li.on a:after{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--r);margin-left:12px;vertical-align:middle}
+.ct-cta{position:absolute;z-index:2;left:max(28px,calc(25% - 220px));top:calc(50% + 3 * 36px + 30px)}
+.ct-n{position:absolute;z-index:2;left:calc(50% - 52px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:22px;color:rgba(255,255,255,.4);font-size:11px;font-weight:600;border-right:1px solid rgba(255,255,255,.3);padding-right:12px;text-align:right}
+.ct-n span.on{color:#fff;font-weight:800}
+@media (max-width:899px){.dsc{padding:16px 0 20px}.ct-pin{border-radius:16px;top:calc(var(--hh,58px) + 10px);height:calc(100svh - var(--hh,58px) - 34px)}.ct-pin:before{display:none}.ct-bg{inset:0;width:100%;height:100%;max-width:none;aspect-ratio:auto}
+ .ct-pin:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.75),rgba(0,0,0,.05) 65%);pointer-events:none;z-index:1}
+ .ct-l{inset:auto 16px 96px 16px;transform:none;width:auto}.ct-l a{font-size:26px;padding:8px 0}.ct-cta{top:auto;bottom:30px;left:16px}.ct-n{top:22px;transform:none;right:16px;left:auto}.ct-k{left:16px;top:22px}}
 
 /* más que una tienda */
 .mq{padding:80px 0}
@@ -256,18 +253,10 @@ footer{background:var(--n);border-top:3px solid var(--r);color:var(--b);font-siz
  .pill b{font-size:15px}
  .add{font-size:9.5px;letter-spacing:.08em;height:34px}
  .duda{height:78vh}
- .op,.of,.mov,.per,.mq,.his{padding:60px 0}
+ .op,.of,.mov,.mq,.his{padding:60px 0}
  .res{width:250px;padding:16px}.res p{font-size:13px}
  .rl a{width:150px}
  .mov .tm svg{height:30px}
- .pg{grid-template-columns:repeat(3,1fr);gap:6px}
- .gancho{width:62%}
- .prc .im{height:40vw}.prc .im img{max-width:90%}
- .prc h4{font-size:11px;margin:8px 0 5px}
- .prc .pp{font-size:13px;padding:5px 8px;border-radius:12px;display:flex;flex-direction:column;align-items:center}.prc .pp small{font-size:7.5px;margin:0}
- .prc .ct{font-size:9.5px}
- .prc .vc{font-size:9px;letter-spacing:.12em}
- .barra-p{margin-top:30px}
  .mqb{grid-template-columns:1fr}
  .mqi{flex-direction:column;align-items:flex-start;padding:36px 24px;gap:22px}
  .mqi .lg{width:96px;height:96px;padding:12px}
@@ -356,13 +345,15 @@ footer{background:var(--n);border-top:3px solid var(--r);color:var(--b);font-siz
  <div class="fila" data-l="fit"></div>
 </div></section>
 
-<section class="per" id="combos"><div class="w">
- <div class="kick">Combos Todo Fit</div>
- <h2 class="tit">Armá tu combo</h2>
- <p class="s">Dos prendas que van juntas, listas para llevar. Elegís el talle de cada una.</p>
- <div class="barra-p"></div>
- <div class="pg" id="pg"></div>
-</div></section>
+<section class="dsc" id="combos"><div class="w"><div class="ct-tr" style="height:180vh"><div class="ct-pin" style="--ct-n:3">
+ <div class="ct-bg on"><video muted loop playsinline preload="metadata" poster="m/ct1.jpg" data-src="m/ct1.mp4"></video></div>
+ <div class="ct-bg"><video muted loop playsinline preload="none" poster="m/ct2.jpg" data-src="m/ct2.mp4"></video></div>
+ <div class="ct-bg"><video muted loop playsinline preload="none" poster="m/ct3.jpg" data-src="m/ct3.mp4"></video></div>
+ <span class="ct-k">Descubrí</span>
+ <ul class="ct-l"><li class="on"><a href="#" data-i="0">Combos</a></li><li><a href="#" data-i="1">Conjuntos</a></li><li><a href="#sale" data-i="2">Ofertas</a></li></ul>
+ <div class="ct-cta"><a class="btn rj" href="#">Ver combos</a></div>
+ <div class="ct-n" aria-hidden="true"><span class="on">1</span><span>2</span><span>3</span></div>
+</div></div></div></section>
 
 <section class="mq"><div class="w"><div class="mqb">
  <div class="mqi"><div class="lg"><svg viewBox="18 0 194 118" role="img" aria-label="Todo Fit"><path fill="#e3120b" d="M115 4 L163 82 H96 L104 70 H142 L115 26 L82 82 H67 Z"/><text x="115" y="113" text-anchor="middle" font-family="Archivo,Arial Black,sans-serif" font-weight="900" font-style="italic" font-size="34" letter-spacing="1" fill="#e3120b">TODO FIT</text></svg></div>
@@ -438,17 +429,22 @@ const rl=$('#rl');rl.innerHTML=rh+rh+rh+rh;
 let x=0,vel=0,dir=1,ly=scrollY;
 addEventListener('scroll',()=>{const dy=scrollY-ly;ly=scrollY;if(dy)dir=dy>0?1:-1;vel+=dy*.35},{passive:true});
 (function mover(){const w=rl.scrollWidth/4;vel*=.92;x-=(.6*dir)+vel*.6;if(w){while(x<=-w)x+=w;while(x>0)x-=w}rl.style.transform=`translate3d(${x}px,0,0)`;requestAnimationFrame(mover)})();
-const gancho='<svg viewBox="0 0 120 54"><path d="M60 2c-5 0-8 3-8 7s3 6 6 7l2 2v6L6 50h108L60 24"/></svg>';
-$('#pg').innerHTML=D.conj.map(p=>`<a class="prc" href="#"><span class="gi"><span class="gancho">${gancho}</span><span class="im"><img src="${p.i}" alt="${p.n}" loading="lazy"></span></span><h4>${p.n}</h4><span class="pp">${f(p.p)}<small>LAS 2 PRENDAS</small></span><span class="ct">${p.d}</span><span class="vc">Ver combo</span></a>`).join('');
-const hov=matchMedia('(hover: hover)').matches;
-document.querySelectorAll('.prc').forEach(a=>a.addEventListener('click',e=>{if(hov||a.classList.contains('on'))return;e.preventDefault();document.querySelectorAll('.prc.on').forEach(o=>o.classList.remove('on'));a.classList.add('on')}));
+/* descubrí: como JCN — al bajar cambia la opción y el video de fondo */
+(function(){const sec=$('#combos'),tr=sec.querySelector('.ct-tr'),bgs=sec.querySelectorAll('.ct-bg'),lis=sec.querySelectorAll('.ct-l li'),ns=sec.querySelectorAll('.ct-n span'),cta=sec.querySelector('.ct-cta a');
+const T=['combos','conjuntos','ofertas'],U=['#','#','#sale'],n=3,vids=[...bgs].map(b=>b.querySelector('video'));let act=-1,vis=false;
+const cargar=v=>{if(v&&!v.getAttribute('src'))v.src=v.dataset.src};const juega=v=>{cargar(v);v.muted=true;v.play().catch(()=>{})};
+const hh=()=>sec.style.setProperty('--hh',Math.round($('#hdr').getBoundingClientRect().bottom)+'px');
+const ver=i=>{if(i===act)return;act=i;bgs.forEach((b,k)=>b.classList.toggle('on',k===i));lis.forEach((l,k)=>l.classList.toggle('on',k===i));ns.forEach((s,k)=>s.classList.toggle('on',k===i));cta.textContent='Ver '+T[i];cta.href=U[i];vids.forEach((v,k)=>{if(k===i&&vis)juega(v);else v.pause()});if(vis&&vids[i+1])cargar(vids[i+1])};
+const chk=()=>{const r=tr.getBoundingClientRect(),vh=innerHeight;vis=r.bottom>0&&r.top<vh;const p=Math.min(.999,Math.max(0,-r.top/Math.max(1,r.height-vh)));const i=Math.floor(p*n);if(i!==act)ver(i);else vids.forEach((v,k)=>{if(k===act&&vis&&v.paused)juega(v);if(!vis)v.pause()})};
+addEventListener('scroll',()=>{hh();chk()},{passive:true});addEventListener('resize',()=>{hh();chk()});hh();chk();
+sec.querySelector('.ct-l').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const i=+a.dataset.i;if(i===act)return;e.preventDefault();const r=tr.getBoundingClientRect();scrollTo({top:scrollY+r.top+(r.height-innerHeight)*(i+.5)/n,behavior:'smooth'})});})();
 const hd=$('#hdr'),claro=$('#cats'),R=document.documentElement;
 const fijar=()=>R.classList.toggle('pasado',claro.getBoundingClientRect().top<=hd.getBoundingClientRect().bottom);
 addEventListener('scroll',()=>requestAnimationFrame(fijar),{passive:true});addEventListener('resize',fijar);fijar();
 const cnt=$('#cnt');new IntersectionObserver((es,ob)=>{if(!es[0].isIntersecting)return;ob.disconnect();const t0=performance.now(),fin=11000;
 (function paso(t){const k=Math.min(1,(t-t0)/3000),v=fin*(1-Math.pow(1-k,3));cnt.textContent='+'+Math.round(v).toLocaleString('es-AR');if(k<1)requestAnimationFrame(paso)})(t0)},{threshold:.4}).observe(cnt);
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{rootMargin:'200px'});
-document.querySelectorAll('video').forEach(v=>{v.muted=true;io.observe(v)});
+document.querySelectorAll('video:not(.ct-bg video)').forEach(v=>{v.muted=true;io.observe(v)});
 </script>
 </body>
 </html>
