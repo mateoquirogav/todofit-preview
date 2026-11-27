@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Todo Fit · Vista previa</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--n:#0a0a0a;--b:#fff;--r:#e3120b;--hueso:#f5f5f5;--gris:#6b6b6b;--linea:#e7e7e7}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Albert Sans",system-ui,sans-serif;color:var(--n);background:var(--b);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,a,input{touch-action:manipulation}
+img,video{display:block;max-width:100%}
+.w{max-width:1320px;margin:0 auto;padding:0 32px}
+.tit{font-family:Archivo,"Arial Black",sans-serif;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.02em;line-height:.95;font-size:clamp(30px,3.2vw,44px)}
+.kick{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--r);margin-bottom:8px}
+.cab{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:28px}
+.vt{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border-bottom:2px solid var(--r);padding-bottom:2px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 24px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:1.5px solid var(--n);background:var(--n);color:var(--b);cursor:pointer}
+.btn.cl{background:var(--r);color:var(--b);border-color:var(--r)}
+.btn.rj{background:var(--r);border-color:var(--r)}
+.btn.lin{background:transparent;color:var(--b);border-color:rgba(255,255,255,.8)}
+section{position:relative}
+
+/* barra anuncios */
+.barra{background:var(--r);color:var(--b);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;height:34px;overflow:hidden;display:flex;align-items:center;position:fixed;top:0;left:0;right:0;z-index:31;transform:translateY(-100%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+html.pasado .barra{transform:none}
+.barra .cin{display:flex;gap:56px;white-space:nowrap;animation:corre 40s linear infinite;padding-left:56px}
+.barra .cin span{display:inline-flex;gap:56px}
+.barra .cin span::after{content:"•";opacity:.5}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* encabezado */
+header{position:fixed;top:0;left:0;right:0;z-index:30;color:var(--b);background:var(--n);border-bottom:3px solid var(--r);transition:top .45s cubic-bezier(.2,.7,.2,1),background-color .35s ease,box-shadow .35s ease,color .35s ease}
+html.pasado header{top:34px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:88px;gap:24px;transition:height .45s cubic-bezier(.2,.7,.2,1)}
+html.pasado .hd{height:64px}
+.logo{display:flex;align-items:center}.logo svg{height:50px;width:auto;transition:height .45s cubic-bezier(.2,.7,.2,1)}
+html.pasado .logo svg{height:36px}
+nav{display:flex;gap:26px;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+nav a{opacity:.92;padding:6px 0;border-bottom:2px solid transparent;transition:border-color .2s,color .2s}nav a:hover,nav a.on{border-color:var(--r);color:#fff;opacity:1}nav a.sale{color:var(--r)}
+.ico{display:flex;gap:18px;align-items:center}
+.ico svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+.ham{display:none}
+
+/* banner */
+.hero{position:sticky;top:0;z-index:0;height:100svh;min-height:560px;max-height:980px;background:#111;color:var(--b);overflow:hidden}
+:where(section:not(.hero),footer){position:relative;z-index:1;background-color:#fff}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .vcel{display:none}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.25) 55%,rgba(0,0,0,.1) 100%)}
+.hero .w{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:150px}
+.hero .kick{color:rgba(255,255,255,.85)}
+.hero h1 span{color:var(--r)}
+.hero h1{font-family:Archivo,sans-serif;font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(56px,9vw,132px);line-height:.86;letter-spacing:-.035em;max-width:9ch}
+.hero p{font-size:17px;margin:16px 0 26px;color:rgba(255,255,255,.9)}
+.hero .bts{display:flex;gap:12px;flex-wrap:wrap}
+
+/* beneficios */
+.bene{background:var(--n);color:var(--b);overflow:hidden;border-top:1px solid #222}
+.bene .cin{display:flex;width:max-content;animation:corre 32s linear infinite}
+.bi{display:flex;align-items:center;gap:14px;padding:22px 44px;border-right:1px solid #2a2a2a;white-space:nowrap}
+.bi i{width:36px;height:36px;border-radius:50%;background:var(--r);display:grid;place-items:center;flex:none}
+.bi i svg{width:18px;height:18px;stroke:var(--b);fill:none;stroke-width:1.8}
+.bi b{display:block;font-family:Archivo,sans-serif;font-weight:900;font-style:italic;font-size:19px;text-transform:uppercase;letter-spacing:-.01em}
+.bi small{font-size:12px;opacity:.7}
+
+/* categorías */
+.cats{padding:80px 0 70px}
+.cg{display:grid;grid-template-columns:repeat(9,1fr);gap:14px}
+.cat{border:1px solid var(--linea);border-radius:8px;overflow:hidden;background:var(--b);display:block}
+.cat .im{aspect-ratio:1;background:#eee}
+.cat img{width:100%;height:100%;object-fit:cover}
+.cat:hover{border-color:var(--r)}.cat b{display:block;text-align:center;padding:12px 4px 14px;font-family:Archivo,sans-serif;font-weight:900;font-style:italic;text-transform:uppercase;font-size:13px}
+
+/* tarjetas */
+.pr{padding:20px 0 80px}
+.fila{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 5*14px)/6);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.fila::-webkit-scrollbar{display:none}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{border:1px solid var(--linea);border-radius:8px;background:var(--b);overflow:hidden;display:flex;flex-direction:column;scroll-snap-align:start;position:relative}
+.card .im{aspect-ratio:4/5;background:#efefef;overflow:hidden}
+.card .im img{width:100%;height:100%;object-fit:cover}
+.card .tx{padding:12px 10px 12px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:1.3;min-height:30px}
+.pill{background:var(--r);color:var(--b);border-radius:8px;padding:7px 10px;margin:8px 0 6px}
+.pill b{display:block;font-size:17px;font-weight:700;letter-spacing:-.01em}
+.pill small{font-size:8.5px;font-weight:700;letter-spacing:.1em}
+.ct{font-size:11px;color:var(--gris)}
+.cu{font-size:10.5px;font-weight:700;margin-top:2px;color:var(--r)}
+.add{margin-top:12px;height:36px;border-radius:999px;background:var(--n);color:var(--b);font-size:10.5px;font-weight:700;letter-spacing:.14em;display:flex;align-items:center;justify-content:center;gap:6px;text-transform:uppercase}
+.badge{position:absolute;top:10px;left:10px;background:var(--r);color:var(--b);font-size:10px;font-weight:700;padding:4px 7px;border-radius:4px;z-index:2;letter-spacing:.04em}
+
+/* la duda de siempre */
+.duda{height:88vh;min-height:520px;max-height:860px;background:#111;color:var(--b);overflow:hidden}
+.duda video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.duda .vcel{display:none}
+.duda::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.duda .w{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center}
+.duda .kick{color:rgba(255,255,255,.85)}
+.duda h2{font-family:Archivo,sans-serif;font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(44px,7.4vw,101px);line-height:.88;letter-spacing:-.03em;max-width:11ch}
+.duda h2 em{display:block;font-style:italic;color:var(--r)}
+.duda p{font-size:15px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:22px 0 26px}
+
+/* opiniones */
+.op{background:var(--n);border-top:3px solid var(--r);color:var(--b);padding:90px 0 80px;overflow:hidden}
+.op .kick{color:rgba(255,255,255,.6)}
+.nota{display:flex;align-items:center;gap:12px;border:1px solid #333;border-radius:10px;padding:10px 16px}
+.nota b{font-family:Archivo,sans-serif;font-weight:900;font-style:italic;font-size:30px}
+.nota .es{color:#f5b301;font-size:13px;letter-spacing:1px}
+.nota small{display:block;font-size:10.5px;opacity:.7}
+.tels{display:flex;gap:16px;width:max-content;animation:corre 60s linear infinite;padding-left:32px;align-items:stretch}
+.res{width:300px;flex:none;background:var(--b);color:var(--n);border-radius:16px;padding:20px 20px 18px;display:flex;flex-direction:column}
+.res .q{display:flex;gap:10px;align-items:center}
+.res .av{width:36px;height:36px;border-radius:50%;background:var(--n);color:var(--b);font-weight:700;font-size:15px;display:grid;place-items:center;flex:none}
+.res b{font-size:14px;display:block}.res small{font-size:11px;color:var(--gris);display:flex;gap:5px;align-items:center}
+.res .es{color:#f5b301;font-size:15px;margin:12px 0 8px;letter-spacing:1.5px}
+.res p{font-size:14px;line-height:1.5;flex:1}
+.res .lo{font-size:9.5px;letter-spacing:.16em;color:var(--gris);margin-top:14px;font-weight:700}
+
+/* ofertas */
+.of{background:var(--hueso);padding:80px 0}
+.pill.cons{background:var(--n)}
+
+/* en movimiento */
+.mov{background:var(--n);border-top:3px solid var(--r);color:var(--b);padding:70px 0 80px;overflow:hidden}
+.mov .tm{display:flex;align-items:center;gap:16px}
+.mov .tm svg{height:44px;width:auto}
+.mov .tm span{color:var(--b);font-family:Archivo,sans-serif;font-weight:900;font-style:italic;font-size:clamp(30px,3.6vw,48px);letter-spacing:-.02em}
+.rl{display:flex;gap:12px;width:max-content;will-change:transform}
+.rl a{width:230px;aspect-ratio:9/16;border-radius:6px;overflow:hidden;background:#222;flex:none}
+.rl video{width:100%;height:100%;object-fit:cover}
+
+/* perchero */
+.per{background:var(--b);padding:80px 0 90px;text-align:center}
+.per p.s{font-size:14px;color:#555;max-width:380px;margin:12px auto 0;line-height:1.5}
+.barra-p{height:10px;background:var(--n);border-radius:6px;margin:44px auto 0;max-width:920px;position:relative}
+.barra-p::before,.barra-p::after{content:"";position:absolute;top:-5px;width:20px;height:20px;border-radius:50%;background:var(--n)}
+.barra-p::before{left:-6px}.barra-p::after{right:-6px}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);max-width:920px;margin:-8px auto 0;gap:24px;perspective:1100px}
+.prc{display:flex;flex-direction:column;align-items:center;-webkit-tap-highlight-color:transparent}
+.prc .gi{display:flex;flex-direction:column;align-items:center;width:100%;transform-origin:50% 0;transform:rotateY(64deg);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.prc:hover .gi,.prc:focus-visible .gi,.prc.on .gi{transform:rotateY(0)}
+.gancho{width:46%;max-width:150px}
+.gancho svg{width:100%;height:auto;display:block;stroke:#2A2A2A;fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.prc .im{display:flex;align-items:flex-start;justify-content:center;width:100%;height:clamp(200px,26vw,340px);margin-top:-6px}
+.prc .im img{max-width:80%;max-height:100%;width:auto;height:auto;border-radius:10px;border:3px solid var(--n);box-shadow:0 14px 22px rgba(0,0,0,.18)}
+.prc h4{font-size:13.5px;font-weight:600;margin:14px 0 6px}
+.prc .pp{background:var(--r);color:var(--b);border-radius:999px;padding:6px 14px;font-size:16px;font-weight:800}
+.prc .pp small{font-size:9px;letter-spacing:.06em;margin-left:6px;font-weight:600}
+.prc .ct{margin-top:6px}
+.prc .vc{margin-top:8px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;border-bottom:2px solid currentColor;padding-bottom:4px;opacity:0;transition:opacity .3s}
+.prc:hover .vc,.prc.on .vc{opacity:1}
+@media (prefers-reduced-motion:reduce){.prc .gi{transition:none}}
+
+/* más que una tienda */
+.mq{padding:80px 0}
+.mqb{display:grid;grid-template-columns:1.65fr 1fr;border:2px solid var(--n)}
+.mqi{background:var(--n);color:var(--b);padding:56px 48px;display:flex;gap:36px;align-items:center}
+.mqi .lg{width:150px;height:150px;background:#000;border:2px solid var(--r);display:grid;place-items:center;flex:none;padding:20px}
+.mqi .tag{display:inline-block;background:var(--r);color:var(--b);font-size:10px;font-weight:700;letter-spacing:.1em;padding:4px 8px;margin-bottom:14px}
+.mqi h2{font-family:Archivo,sans-serif;font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:clamp(40px,4.6vw,64px);line-height:.9;letter-spacing:-.02em}
+.mqi p{font-size:14px;line-height:1.55;opacity:.85;margin:18px 0}
+.mqd{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;text-align:center}
+.mqd b{color:var(--r);font-family:Archivo,sans-serif;font-weight:900;font-stretch:62%;font-size:clamp(70px,8vw,112px);line-height:.9;letter-spacing:-.03em}
+.mqd span{font-size:12px;font-weight:700;letter-spacing:.16em;margin-top:12px}
+.mqd small{font-size:12px;color:var(--gris);margin-top:4px}
+
+/* local */
+.loc{padding:0 0 80px}
+.locb{display:grid;grid-template-columns:1.3fr 1fr;border-radius:10px;overflow:hidden;background:var(--hueso)}
+.locb .im{min-height:340px;background:#222}
+.locb .im img{width:100%;height:100%;object-fit:cover}
+.locb .tx{padding:48px 44px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.locb .dt{display:flex;gap:14px;align-items:flex-start;font-size:14px;line-height:1.5}
+.locb .dt svg{width:20px;height:20px;stroke:var(--n);fill:none;stroke-width:1.8;flex:none;margin-top:2px}
+
+/* historia */
+.his{background:var(--b);padding:80px 0}
+.tl{display:grid;grid-template-columns:repeat(6,1fr);position:relative;margin-top:36px}
+.tl::before{content:"";position:absolute;top:6px;left:0;right:0;height:2px;background:var(--n)}
+.hito{position:relative;padding-right:18px}
+.hito i{display:block;width:14px;height:14px;border-radius:50%;border:2px solid var(--r);background:var(--b);position:relative;z-index:1}
+.hito:last-child i{background:var(--r)}
+.hito b{display:block;font-family:Archivo,sans-serif;font-weight:900;font-style:italic;font-size:26px;margin:14px 0 4px;text-transform:uppercase}
+.hito h5{font-size:13px;margin-bottom:4px}
+.hito p{font-size:12.5px;color:#555;line-height:1.45}
+
+/* faq */
+.faq{background:var(--hueso);padding:40px 0 90px;border-top:1px solid var(--linea)}
+.faq .cab{justify-content:center;text-align:center;flex-direction:column;align-items:center}
+.fl{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+details{background:var(--b);border-radius:8px;box-shadow:0 1px 6px rgba(0,0,0,.05)}
+summary{list-style:none;cursor:pointer;padding:18px 20px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";width:22px;height:22px;border:1.5px solid var(--r);color:var(--r);border-radius:50%;display:grid;place-items:center;font-size:16px;flex:none;line-height:1}
+details[open] summary::after{content:"−"}
+details p{padding:0 20px 18px;font-size:14px;line-height:1.6;color:#333}
+
+/* cta */
+.cta{background:var(--hueso);padding:70px 0 90px;text-align:center;border-top:1px solid var(--linea)}
+.cta p{font-size:15px;color:#555;max-width:440px;margin:14px auto 26px;line-height:1.5}
+.cta .bts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* pie */
+footer{background:var(--n);border-top:3px solid var(--r);color:var(--b);font-size:13px}
+.nl{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:34px 0;border-bottom:1px solid #222}
+.nl h4{font-size:22px;font-weight:700}
+.nl form{display:flex;gap:16px;align-items:center;flex:1;max-width:560px}
+.nl input{flex:1;height:42px;border-radius:999px;border:1px solid #333;background:#151515;color:var(--b);padding:0 18px;font-size:16px;font-family:inherit}
+.nl button{background:none;border:0;color:var(--b);text-decoration:underline;font-size:14px;font-family:inherit;cursor:pointer}
+.pc{display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px;padding:40px 0;border-bottom:1px solid #222}
+.pc h5{font-size:15px;font-weight:500;margin-bottom:16px;opacity:.8}
+.pc a,.pc span{display:block;margin-bottom:12px;opacity:.9}
+.pie{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font-size:11px;opacity:.85;flex-wrap:wrap}
+.sello{display:inline-flex;align-items:center;gap:8px;background:var(--r);color:var(--b);border-radius:6px;padding:5px 10px;font-size:9px;font-weight:700;letter-spacing:.08em}
+.wa{position:fixed;right:20px;bottom:20px;width:54px;height:54px;border-radius:50%;background:#25d366;display:grid;place-items:center;z-index:40;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.wa svg{width:28px;height:28px;fill:#fff}
+
+/* aviso vista previa */
+.aviso{position:fixed;left:16px;bottom:16px;z-index:41;background:var(--b);color:var(--n);border:1px solid var(--linea);border-radius:999px;padding:8px 14px;font-size:11px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+
+@media (max-width:1100px){
+ .cg{grid-template-columns:repeat(5,1fr)}
+ .fila{grid-auto-columns:calc((100% - 3*14px)/4)}
+ nav{display:none}.ham{display:block}
+ .tl{grid-template-columns:repeat(3,1fr);row-gap:30px}
+ .tl::before{display:none}
+}
+@media (max-width:760px){
+ .w{padding:0 16px}
+ .hd{height:66px}.logo svg{height:40px}
+ html.pasado .hd{height:56px}html.pasado .logo svg{height:30px}
+ .hero video.vpc{display:none}.hero .vcel{display:block}
+ .duda video.vpc{display:none}.duda .vcel{display:block}
+ .hero::after{background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.7) 100%)}
+ .hero .w{padding-bottom:110px}
+ .hero p{font-size:15px}
+ .hero .btn{height:42px;padding:0 18px}
+ .bi{padding:16px 26px}.bi b{font-size:15px}
+ .cats{padding:56px 0 44px}
+ .cg{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px;gap:10px}
+ .cg::-webkit-scrollbar{display:none}
+ .cat{width:112px;flex:none}
+ .cat b{font-size:11.5px}
+ .cab{margin-bottom:20px;flex-wrap:wrap}
+ .mov .cab{flex-direction:column;align-items:flex-start;gap:14px}
+ .op .cab{flex-direction:column;align-items:flex-start}
+ .fila{grid-auto-columns:calc((100% - 10px)/2.15);gap:10px;margin-right:-16px}
+ .grid4{grid-template-columns:repeat(2,1fr);gap:10px}
+ .card h3{font-size:10.5px}
+ .pill b{font-size:15px}
+ .add{font-size:9.5px;letter-spacing:.08em;height:34px}
+ .duda{height:78vh}
+ .op,.of,.mov,.per,.mq,.his{padding:60px 0}
+ .res{width:250px;padding:16px}.res p{font-size:13px}
+ .rl a{width:150px}
+ .mov .tm svg{height:30px}
+ .pg{grid-template-columns:repeat(3,1fr);gap:6px}
+ .gancho{width:62%}
+ .prc .im{height:40vw}.prc .im img{max-width:90%}
+ .prc h4{font-size:11px;margin:8px 0 5px}
+ .prc .pp{font-size:13px;padding:5px 8px;border-radius:12px;display:flex;flex-direction:column;align-items:center}.prc .pp small{font-size:7.5px;margin:0}
+ .prc .ct{font-size:9.5px}
+ .prc .vc{font-size:9px;letter-spacing:.12em}
+ .barra-p{margin-top:30px}
+ .mqb{grid-template-columns:1fr}
+ .mqi{flex-direction:column;align-items:flex-start;padding:36px 24px;gap:22px}
+ .mqi .lg{width:96px;height:96px;padding:12px}
+ .loc{padding-bottom:60px}
+ .locb{grid-template-columns:1fr}.locb .im{min-height:220px}.locb .tx{padding:28px 22px}
+ .tl{grid-template-columns:1fr 1fr}
+ .hito b{font-size:21px}
+ .nl{flex-direction:column;align-items:flex-start}.nl form{width:100%}
+ .pc{grid-template-columns:1fr}
+ .aviso{display:none}
+}
+</style>
+</head>
+<body>
+<div class="barra"><div class="cin" id="barra"></div></div>
+
+<header id="hdr"><div class="w hd">
+ <a class="logo" href="#" aria-label="Todo Fit"><svg viewBox="18 0 194 118" role="img" aria-label="Todo Fit"><path fill="#e3120b" d="M115 4 L163 82 H96 L104 70 H142 L115 26 L82 82 H67 Z"/><text x="115" y="113" text-anchor="middle" font-family="Archivo,Arial Black,sans-serif" font-weight="900" font-style="italic" font-size="34" letter-spacing="1" fill="#e3120b">TODO FIT</text></svg></a>
+ <nav><a class="on" href="#">Inicio</a><a href="#dest">Nuevos ingresos</a><a href="#mas">Más vendidos</a><a href="#cats">Productos</a><a href="#combos">Combos</a><a class="sale" href="#sale">Liquidación</a><a href="#faq">Cómo comprar</a></nav>
+ <div class="ico">
+  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+  <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+  <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+  <svg class="ham" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+ </div>
+</div></header>
+
+<section class="hero">
+ <video class="vpc" src="m/hero-pc.mp4" poster="m/hero-pc.jpg" autoplay muted loop playsinline preload="metadata"></video>
+ <video class="vcel" src="m/hero-cel.mp4" poster="m/hero-cel.jpg" autoplay muted loop playsinline preload="metadata"></video>
+ <div class="w">
+  <div class="kick">Deportivo + urban · Paraná, Entre Ríos</div>
+  <h1>Entrená.<br><span>Salí.</span><br>Repetí.</h1>
+  <p>Ropa para entrenar y para todos los días.</p>
+  <div class="bts"><a class="btn cl" href="#dest">Ver productos</a><a class="btn lin" href="#combos">Ver combos</a></div>
+ </div>
+</section>
+
+<section class="bene"><div class="cin" id="bene"></div></section>
+
+<section class="cats" id="cats"><div class="w">
+ <div class="cab"><div><div class="kick">Encontrá lo tuyo</div><h2 class="tit">Categorías</h2></div><a class="vt" href="#">Ver todo</a></div>
+ <div class="cg" id="cg"></div>
+</div></section>
+
+<section class="pr" id="dest"><div class="w">
+ <div class="cab"><div><div class="kick">Lo último que entró</div><h2 class="tit">Nuevos ingresos</h2></div><a class="vt" href="#">Ver todos</a></div>
+ <div class="fila" data-l="dest"></div>
+</div></section>
+
+<section class="duda">
+ <video class="vpc" src="m/duda.mp4" poster="m/duda.jpg" autoplay muted loop playsinline preload="metadata"></video>
+ <video class="vcel" src="m/duda-cel.mp4" poster="m/duda-cel.jpg" autoplay muted loop playsinline preload="metadata"></video>
+ <div class="w">
+  <div class="kick">La duda de siempre</div>
+  <h2>¿Y si no te queda? <em>En Todo Fit lo cambiás.</em></h2>
+  <p>Cambios en cualquiera de nuestros dos locales.</p>
+  <div><a class="btn cl" href="#dest">Ver productos</a></div>
+ </div>
+</section>
+
+<section class="op">
+ <div class="w"><div class="cab"><div><div class="kick">Opiniones de Google</div><h2 class="tit">Lo que dicen de Todo Fit</h2></div>
+  <div class="nota"><svg width="22" height="22" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><b>5,0</b><div><div class="es">★★★★★</div><small>Opiniones en Google</small></div></div>
+ </div></div>
+ <div class="tels" id="tels"></div>
+</section>
+
+<section class="of" id="sale"><div class="w">
+ <div class="cab"><div><div class="kick">Oferta lanzamiento</div><h2 class="tit">Liquidación</h2></div><a class="vt" href="#">Ver todos</a></div>
+ <div class="grid4" data-l="sale" data-b="OFERTA"></div>
+</div></section>
+
+<section class="mov">
+ <div class="w"><div class="cab"><div class="tm"><svg viewBox="18 0 194 118" role="img" aria-label="Todo Fit"><path fill="#e3120b" d="M115 4 L163 82 H96 L104 70 H142 L115 26 L82 82 H67 Z"/><text x="115" y="113" text-anchor="middle" font-family="Archivo,Arial Black,sans-serif" font-weight="900" font-style="italic" font-size="34" letter-spacing="1" fill="#e3120b">TODO FIT</text></svg><span>en movimiento</span></div><a class="vt" href="https://www.instagram.com/todo.fitparana/" target="_blank" rel="noopener">Ver en Instagram</a></div></div>
+ <div class="rl" id="rl"></div>
+</section>
+
+<section class="pr" id="mas" style="padding-top:80px"><div class="w">
+ <div class="cab"><div><div class="kick">Lo más vendido</div><h2 class="tit">Los que se agotan</h2></div><a class="vt" href="#">Ver todos</a></div>
+ <div class="fila" data-l="mas"></div>
+</div></section>
+
+<section class="pr"><div class="w">
+ <div class="cab"><div><div class="kick">Para combinar</div><h2 class="tit">Completá tu fit</h2></div><a class="vt" href="#">Ver todos</a></div>
+ <div class="fila" data-l="fit"></div>
+</div></section>
+
+<section class="per" id="combos"><div class="w">
+ <div class="kick">Combos Todo Fit</div>
+ <h2 class="tit">Armá tu combo</h2>
+ <p class="s">Dos prendas que van juntas, listas para llevar. Elegís el talle de cada una.</p>
+ <div class="barra-p"></div>
+ <div class="pg" id="pg"></div>
+</div></section>
+
+<section class="mq"><div class="w"><div class="mqb">
+ <div class="mqi"><div class="lg"><svg viewBox="18 0 194 118" role="img" aria-label="Todo Fit"><path fill="#e3120b" d="M115 4 L163 82 H96 L104 70 H142 L115 26 L82 82 H67 Z"/><text x="115" y="113" text-anchor="middle" font-family="Archivo,Arial Black,sans-serif" font-weight="900" font-style="italic" font-size="34" letter-spacing="1" fill="#e3120b">TODO FIT</text></svg></div>
+  <div><span class="tag">DOS LOCALES · ENVÍOS A TODO EL PAÍS</span><h2>Más que una tienda.<br>Dos locales en Paraná.</h2><p>Atención de verdad, ropa para entrenar y para salir, y el talle que te va: probado en el local o explicado por WhatsApp.</p><a class="vt" href="https://www.instagram.com/todo.fitparana/" target="_blank" rel="noopener">Seguinos en Instagram</a></div></div>
+ <div class="mqd"><b id="cnt">+0</b><span>SEGUIDORES</span><small>En @todo.fitparana</small></div>
+</div></div></section>
+
+<section class="his"><div class="w">
+ <div class="kick">Nuestra historia</div><h2 class="tit">De Paraná, para todo el país.</h2>
+ <div class="tl">
+  <div class="hito"><i></i><b>El inicio</b><h5>Primer local</h5><p>Av. Ramírez 3063: ropa deportiva elegida a mano.</p></div>
+  <div class="hito"><i></i><b>Centro</b><h5>Segundo local</h5><p>San Martín 629, en pleno centro de Paraná.</p></div>
+  <div class="hito"><i></i><b>De cero</b><h5>Volvimos</h5><p>Perdimos la cuenta de Instagram y arrancamos de nuevo.</p></div>
+  <div class="hito"><i></i><b>Credencial</b><h5>Clientes Todo Fit</h5><p>10 % OFF para quienes ya compraron en el local.</p></div>
+  <div class="hito"><i></i><b>+10K</b><h5>Comunidad</h5><p>Más de 10 mil personas siguen cada ingreso.</p></div>
+  <div class="hito"><i></i><b>Hoy</b><h5>Tienda online</h5><p>Deportivo + urban, con envío a todo el país.</p></div>
+ </div>
+</div></section>
+
+<section class="faq" id="faq"><div class="w">
+ <div class="cab"><div class="kick">Preguntas frecuentes</div><h2 class="tit">Antes de comprar</h2></div>
+ <div class="fl">
+  <details><summary>¿Cómo sé qué talle me va?</summary><p>Cada prenda tiene sus talles en la ficha. Si dudás, escribinos por WhatsApp con tu altura y peso y te decimos cuál llevar.</p></details>
+  <details><summary>¿Hacen envíos a todo el país?</summary><p>Sí, enviamos a todo el país. El costo lo ves en el carrito antes de pagar.</p></details>
+  <details><summary>¿Puedo retirar en el local?</summary><p>Sí. Tenemos dos locales en Paraná: Av. Ramírez 3063 y San Martín 629.</p></details>
+  <details><summary>¿Qué es la credencial de cliente?</summary><p>Si ya compraste en nuestros locales, pedí tu credencial y tenés 10 % de descuento en el medio de pago que prefieras.</p></details>
+  <details><summary>¿Puedo cambiar una prenda?</summary><p>Sí, hacés el cambio en cualquiera de nuestros dos locales.</p></details>
+  <details><summary>¿Es confiable Todo Fit?</summary><p>Tenemos dos locales a la calle en Paraná y más de 11 mil seguidores en Instagram que compran con nosotros.</p></details>
+ </div>
+</div></section>
+
+<section class="cta"><div class="w">
+ <div class="kick">Todo Fit</div><h2 class="tit">Tu próximo fit está acá.</h2>
+ <p>Elegí lo tuyo y retiralo en Paraná o recibilo en tu casa. Si dudás con el talle, escribinos.</p>
+ <div class="bts"><a class="btn rj" href="#dest">Comprar ahora</a><a class="btn" href="https://wa.me/5493433004607" target="_blank" rel="noopener">Escribinos por WhatsApp</a></div>
+</div></section>
+
+<footer><div class="w">
+ <div class="nl"><h4>Newsletter</h4><span style="opacity:.8;font-size:12px">Registrate y recibí los nuevos ingresos.</span><form onsubmit="return false"><input type="email" placeholder="Ingresá tu email..."><button>Enviar</button></form></div>
+ <div class="pc">
+  <div><h5>Categorías</h5><a href="#">Inicio</a><a href="#dest">Nuevos ingresos</a><a href="#mas">Más vendidos</a><a href="#cats">Productos</a><a href="#combos">Combos</a><a href="#sale">Liquidación</a><a href="#faq">Cómo comprar</a></div>
+  <div><h5>Contactanos</h5><span>343 300-4607</span><span>Av. Ramírez 3063, Paraná</span><span>San Martín 629, Paraná</span></div>
+  <div><h5>Seguinos</h5><a href="https://www.instagram.com/todo.fitparana/" target="_blank" rel="noopener">Instagram · @todo.fitparana</a></div>
+ </div>
+ <div class="pie"><span>Copyright Todo Fit - 2026. Todos los derechos reservados.</span><span style="display:flex;gap:14px;align-items:center"><span class="sello">TIENDA DESARROLLADA POR PRAXIS</span><span>creado con tiendanube</span></span></div>
+</div></footer>
+
+<a class="wa" href="https://wa.me/5493433004607" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+<div class="aviso">Vista previa del diseño · PRAXIS</div>
+
+<script>
+const D={"dest": [{"n": "Remera oversize batik", "p": 16000, "i": "m/p01.webp"}, {"n": "Musculosa oversize batik", "p": 16000, "i": "m/p03.webp"}, {"n": "Babytee", "p": 13000, "i": "m/p09.webp"}, {"n": "Bermuda baggie", "p": 16500, "i": "m/p11.webp"}, {"n": "Vestido de morley corto", "p": 15000, "i": "m/p07.webp"}, {"n": "Calza delirio", "p": 11000, "i": "m/p13.webp"}, {"n": "Musculosa oversize Underworld", "p": 10500, "i": "m/p05.webp"}, {"n": "Camiseta Boca campeón", "p": 0, "i": "m/p15.webp", "b": "NUEVO"}], "sale": [{"n": "Musculosa oversize Underworld", "p": 10500, "i": "m/p05.webp"}, {"n": "Musculosa oversize Tokyo", "p": 10500, "i": "m/p06.webp"}, {"n": "Calza delirio azul", "p": 11000, "i": "m/p14.webp"}, {"n": "Calza delirio larga", "p": 15000, "i": "m/p17.webp"}], "mas": [{"n": "Remera oversize batik Resilient", "p": 16000, "i": "m/p02.webp"}, {"n": "Musculosa batik washed", "p": 16000, "i": "m/p04.webp"}, {"n": "Babytee lila", "p": 13000, "i": "m/p10.webp"}, {"n": "Bermuda baggie verde", "p": 16500, "i": "m/p12.webp"}, {"n": "Vestido de morley gris", "p": 15000, "i": "m/p08.webp"}, {"n": "Camiseta Boca titular", "p": 0, "i": "m/p18.webp", "b": "NUEVO"}], "fit": [{"n": "Bermuda baggie", "p": 16500, "i": "m/p11.webp"}, {"n": "Calza delirio", "p": 11000, "i": "m/p13.webp"}, {"n": "Musculosa oversize Tokyo", "p": 10500, "i": "m/p06.webp"}, {"n": "Babytee", "p": 13000, "i": "m/p09.webp"}, {"n": "Vestido de morley corto", "p": 15000, "i": "m/p07.webp"}, {"n": "Remera oversize batik", "p": 16000, "i": "m/p01.webp"}], "conj": [{"n": "Combo Gym", "p": 32500, "i": "m/c1.webp", "d": "Musculosa batik + bermuda baggie"}, {"n": "Combo Chica", "p": 24000, "i": "m/c2.webp", "d": "Babytee + calza delirio"}, {"n": "Combo Urban", "p": 32500, "i": "m/c3.webp", "d": "Remera batik + bermuda baggie"}], "cats": [{"n": "Remeras", "i": "m/p01.webp"}, {"n": "Musculosas", "i": "m/p03.webp"}, {"n": "Babytees", "i": "m/p09.webp"}, {"n": "Vestidos", "i": "m/p07.webp"}, {"n": "Bermudas", "i": "m/p11.webp"}, {"n": "Calzas", "i": "m/p13.webp"}, {"n": "Fútbol", "i": "m/p15.webp"}, {"n": "Verano", "i": "m/p16.webp"}, {"n": "Liquidación", "i": "m/p05.webp"}]};
+const $=s=>document.querySelector(s);
+const f=n=>'$'+Math.round(n).toLocaleString('es-AR');
+const flecha='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+function card(p,b){const bb=p.b||b;return `<a class="card" href="#">${bb?`<span class="badge">${bb}</span>`:''}<div class="im"><img src="${p.i}" alt="${p.n}" loading="lazy"></div><div class="tx"><h3>${p.n}</h3>${p.p?`<div class="pill"><b>${f(p.p)}</b><small>PRECIO EN TIENDA</small></div><div class="cu">${f(p.p*.9)} con credencial de cliente</div>`:`<div class="pill cons"><b>Nuevo ingreso</b><small>CONSULTÁ TALLES</small></div><div class="ct">Stock limitado</div>`}<span style="flex:1"></span><span class="add">${p.p?'Agregar al carrito':'Ver producto'} ${flecha}</span></div></a>`}
+document.querySelectorAll('[data-l]').forEach(el=>el.innerHTML=D[el.dataset.l].map(p=>card(p,el.dataset.b)).join(''));
+$('#cg').innerHTML=D.cats.map(c=>`<a class="cat" href="#"><div class="im"><img src="${c.i}" alt="${c.n}" loading="lazy"></div><b>${c.n}</b></a>`).join('');
+const bar=['Dos locales en Paraná','Envíos a todo el país','10% OFF con credencial de cliente','Cambios en el local'];
+const bt='<span>'+bar.join('</span><span>')+'</span>';$('#barra').innerHTML=bt+bt+bt+bt;
+const ic={
+ envio:'<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/>',
+ tarjeta:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/>',
+ local:'<path d="M4 10l1-5h14l1 5M5 10v9h14v-9M9 19v-5h6v5"/>',
+ cambio:'<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/>'};
+const be=[['local','Local Ramírez','Av. Ramírez 3063'],['local','Local Centro','San Martín 629'],['envio','Envíos','A todo el país'],['tarjeta','10% OFF','Con tu credencial de cliente'],['cambio','Cambios','En cualquiera de los locales']];
+const bh=be.map(b=>`<div class="bi"><i><svg viewBox="0 0 24 24">${ic[b[0]]}</svg></i><div><b>${b[1]}</b><small>${b[2]}</small></div></div>`).join('');$('#bene').innerHTML=bh+bh+bh+bh;
+const ops=[['Lucas M.','Las musculosas batik son tremendas, la calidad se nota. Ya me llevé dos.'],['Camila G.','Fui al local de San Martín y me atendieron de 10. Me llevé calzas y una babytee.'],['Brenda R.','Las calzas no se transparentan para nada. Súper recomendable.'],['Nico F.','Compré la de Boca campeón, llegó rapidísimo y el talle justo.'],['Agus P.','Las bermudas baggie calzan perfecto. Ya es mi tienda de ropa.'],['Fede S.','Me cambiaron el talle sin drama en el local de Ramírez. Atención 10/10.']];
+const gl='<svg width="12" height="12" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+const th=ops.map(o=>`<div class="res"><div class="q"><span class="av">${o[0][0]}</span><div><b>${o[0]}</b><small>${gl} Opinión en Google</small></div></div><div class="es">★★★★★</div><p>${o[1]}</p><div class="lo">TODO FIT · PARANÁ</div></div>`).join('');$('#tels').innerHTML=th+th;
+const rh=[1,2,3,4].map(i=>`<a href="https://www.instagram.com/todo.fitparana/" target="_blank" rel="noopener"><video src="m/r${i}.mp4" poster="m/r${i}.jpg" autoplay muted loop playsinline preload="none"></video></a>`).join('');
+const rl=$('#rl');rl.innerHTML=rh+rh+rh+rh;
+let x=0,vel=0,dir=1,ly=scrollY;
+addEventListener('scroll',()=>{const dy=scrollY-ly;ly=scrollY;if(dy)dir=dy>0?1:-1;vel+=dy*.35},{passive:true});
+(function mover(){const w=rl.scrollWidth/4;vel*=.92;x-=(.6*dir)+vel*.6;if(w){while(x<=-w)x+=w;while(x>0)x-=w}rl.style.transform=`translate3d(${x}px,0,0)`;requestAnimationFrame(mover)})();
+const gancho='<svg viewBox="0 0 120 54"><path d="M60 2c-5 0-8 3-8 7s3 6 6 7l2 2v6L6 50h108L60 24"/></svg>';
+$('#pg').innerHTML=D.conj.map(p=>`<a class="prc" href="#"><span class="gi"><span class="gancho">${gancho}</span><span class="im"><img src="${p.i}" alt="${p.n}" loading="lazy"></span></span><h4>${p.n}</h4><span class="pp">${f(p.p)}<small>LAS 2 PRENDAS</small></span><span class="ct">${p.d}</span><span class="vc">Ver combo</span></a>`).join('');
+const hov=matchMedia('(hover: hover)').matches;
+document.querySelectorAll('.prc').forEach(a=>a.addEventListener('click',e=>{if(hov||a.classList.contains('on'))return;e.preventDefault();document.querySelectorAll('.prc.on').forEach(o=>o.classList.remove('on'));a.classList.add('on')}));
+const hd=$('#hdr'),claro=$('#cats'),R=document.documentElement;
+const fijar=()=>R.classList.toggle('pasado',claro.getBoundingClientRect().top<=hd.getBoundingClientRect().bottom);
+addEventListener('scroll',()=>requestAnimationFrame(fijar),{passive:true});addEventListener('resize',fijar);fijar();
+const cnt=$('#cnt');new IntersectionObserver((es,ob)=>{if(!es[0].isIntersecting)return;ob.disconnect();const t0=performance.now(),fin=11000;
+(function paso(t){const k=Math.min(1,(t-t0)/3000),v=fin*(1-Math.pow(1-k,3));cnt.textContent='+'+Math.round(v).toLocaleString('es-AR');if(k<1)requestAnimationFrame(paso)})(t0)},{threshold:.4}).observe(cnt);
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{rootMargin:'200px'});
+document.querySelectorAll('video').forEach(v=>{v.muted=true;io.observe(v)});
+</script>
+</body>
+</html>
